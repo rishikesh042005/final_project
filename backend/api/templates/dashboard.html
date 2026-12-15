@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110f"><title>Your dashboard · StockRiz</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body class="auth-page dashboard-page">
+  <header class="dashboard-header"><a class="auth-brand" href="/"><span class="brand-mark">↗</span> StockRiz<span class="brand-period">.</span></a><nav><a href="/market.html">Markets</a><a href="/watchlist.html">Watchlist</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout-button" type="submit">Sign out</button></form></nav></header>
+  <main class="dashboard-main">
+    {% if messages %}<div class="auth-messages" aria-live="polite">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+    <div class="dashboard-heading"><div><span class="auth-kicker"><i></i> PERSONAL WORKSPACE</span><h1>Welcome{% if profile.display_name %}, {{ profile.display_name }}{% else %}, {{ request.user.username }}{% endif %}</h1><p>Your StockRiz account at a glance.</p></div><a class="auth-submit dashboard-cta" href="/market.html">Explore markets <span>→</span></a></div>
+    <section class="dashboard-stats"><article><span>WATCHLIST</span><strong>{{ watchlist_count }}</strong><small>Saved stocks</small></article><article><span>PREDICTION HISTORY</span><strong>{{ prediction_count }}</strong><small>Saved scenarios</small></article><article><span>ACCOUNT</span><strong class="account-name">{{ request.user.username }}</strong><small>{{ request.user.email|default:'Email not added' }}</small></article></section>
+    <section class="dashboard-panel"><div class="panel-heading"><div><span class="card-eyebrow">YOUR RECENT ACTIVITY</span><h2>Prediction history</h2></div><a href="/prediction.html">Create a scenario <span>→</span></a></div>
+      {% if recent_predictions %}<div class="prediction-list">{% for prediction in recent_predictions %}<article class="prediction-row"><div><strong>{{ prediction.stock.symbol }}</strong><small>{{ prediction.created_at|date:'M j, Y · g:i A' }} · {{ prediction.horizon_days }} day{{ prediction.horizon_days|pluralize }}</small></div><div><strong>₹{{ prediction.predicted_price|floatformat:2 }}</strong><small>From ₹{{ prediction.reference_price|floatformat:2 }}</small></div><span class="signal-pill">{{ prediction.signal }}</span></article>{% endfor %}</div>{% else %}<div class="dashboard-empty"><span class="empty-icon">↗</span><strong>No saved scenarios yet</strong><p>Generate an illustrative prediction to start your history.</p><a href="/prediction.html">Open Prediction Lab →</a></div>{% endif %}
+    </section>
+    <p class="dashboard-note">Forecast scenarios are educational demonstrations, not investment advice.</p>
+  </main>
+</body>
+</html>

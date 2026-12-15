@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watchlist | StockRiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="watchlist">
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">↗</span><span>Stock<span style="color:var(--green)">Riz</span></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html" data-page="index">Overview</a>
+    <a href="market.html" data-page="market">Markets</a>
+    <a href="prediction.html" data-page="prediction">Prediction</a>
+    <a href="watchlist.html" data-page="watchlist">Watchlist</a>
+    <a href="analysis.html" data-page="analysis">Analysis</a>
+    <a href="about.html" data-page="about">About</a>
+  </nav>
+  <div class="top-actions"><span class="market-pill">● Demo market</span></div>
+</header>
+
+<main>
+  <div class="demo-banner"><span>ⓘ</span><span><strong>DEMO DATA</strong> — Your watchlist is saved in this browser.</span></div>
+
+  <section class="page-heading">
+    <div>
+      <div class="eyebrow">Personal workspace / 04</div>
+      <h1>My watchlist</h1>
+      <p class="subheading">Keep selected demo stocks together in one place.</p>
+    </div>
+    <div class="heading-actions">
+      <label class="searchbox"><span>⌕</span><input id="watchSearch" placeholder="Filter watchlist…" aria-label="Filter watchlist"></label>
+      <a class="btn" href="market.html">＋ Browse markets</a>
+    </div>
+  </section>
+
+  <section class="grid stats-grid" id="watchStats"></section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Saved assets</h2>
+        <div class="card-note">Use Remove to delete a stock from your list.</div>
+      </div>
+      <span class="demo-pill" id="watchCount">0 assets</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Asset</th><th>Price</th><th>Change</th><th>Volume</th><th>Action</th></tr>
+        </thead>
+        <tbody id="watchRows"></tbody>
+      </table>
+    </div>
+
+    <div id="watchEmpty" class="empty-state" hidden>
+      <div class="empty-icon">☆</div>
+      <strong>Your watchlist is empty</strong>
+      <p>Add stocks from the Markets page to follow them here.</p>
+      <a class="btn btn-primary" href="market.html">Explore stocks</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>© 2026 StockRiz · College Project</span>
+  <span>Demo data only · Not investment advice</span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="main.js"></script>
+<script src="watchlist.js"></script>
+</body>
+</html>

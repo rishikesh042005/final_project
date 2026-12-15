@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markets | StockRiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="market">
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">↗</span><span>Stock<span style="color:var(--green)">Riz</span></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html" data-page="index">Overview</a>
+    <a href="market.html" data-page="market">Markets</a>
+    <a href="prediction.html" data-page="prediction">Prediction</a>
+    <a href="watchlist.html" data-page="watchlist">Watchlist</a>
+    <a href="analysis.html" data-page="analysis">Analysis</a>
+    <a href="about.html" data-page="about">About</a>
+  </nav>
+  <div class="top-actions"><span class="market-pill">● Stock directory</span></div>
+</header>
+
+<main>
+  <div class="demo-banner"><span>●</span><span><strong>YAHOO FINANCE DATA</strong> — Latest available quotes and intraday candles. Prices auto-refresh about every 45–60 seconds; they are not a guaranteed exchange tick feed.</span></div>
+
+  <section class="page-heading">
+    <div>
+      <div class="eyebrow">Discover / 02</div>
+      <h1>Stock market</h1>
+      <p class="subheading">Search listed Indian equities by company name or symbol.</p>
+    </div>
+    <div class="heading-actions">
+      <label class="searchbox"><span>⌕</span><input id="marketSearch" placeholder="Search company or symbol…" aria-label="Search stocks"></label>
+      <select id="exchangeFilter" aria-label="Filter by exchange"><option value="ALL">All exchanges</option><option value="NSE">NSE</option><option value="BSE">BSE</option></select>
+      <button class="btn btn-primary" id="refreshUniverse" type="button">↻ Refresh listings</button>
+    </div>
+  </section>
+
+  <section class="grid stats-grid" id="marketStats"></section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Equity watch</h2>
+        <div class="card-note" id="universeStatus">Loading stock directory…</div>
+      </div>
+      <span class="demo-pill" id="stockCount">Loading…</span>
+    </div>
+
+    <div class="table-wrap">
+      <table id="marketTable">
+        <thead>
+          <tr>
+            <th><button class="table-action" data-sort="symbol">Asset ↕</button></th>
+            <th><button class="table-action" data-sort="price">Price ↕</button></th>
+            <th><button class="table-action" data-sort="changePct">Change ↕</button></th>
+            <th><button class="table-action" data-sort="volume">Volume ↕</button></th>
+            <th>Watchlist</th>
+          </tr>
+        </thead>
+        <tbody id="marketRows"></tbody>
+      </table>
+    </div>
+    <div id="marketEmpty" class="empty-state" hidden>No stocks match that search.</div>
+    <div class="card-header" style="padding-top:16px">
+      <span class="card-note" id="pageInfo"> </span>
+      <div class="heading-actions"><button class="table-action" id="prevPage" type="button">← Previous</button><button class="table-action" id="nextPage" type="button">Next →</button></div>
+    </div>
+  </section>
+
+  <section class="card" id="stockDetail" hidden aria-live="polite">
+    <div class="card-header"><div><h2 class="card-title" id="detailTitle">Stock details</h2><div class="card-note" id="detailMeta"></div></div><button class="table-action" id="closeDetail" type="button">Close ×</button></div>
+    <div class="grid stats-grid" id="detailStats"></div>
+    <div class="heading-actions" style="margin:12px 0">
+      <label class="card-note" for="detailInterval">Chart interval</label>
+      <select id="detailInterval"><option value="1m">1 minute</option><option value="5m" selected>5 minutes</option><option value="15m">15 minutes</option><option value="30m">30 minutes</option><option value="60m">1 hour</option></select>
+      <button class="table-action" id="refreshStockQuote" type="button">↻ Refresh quote</button>
+    </div>
+    <div class="card-note" id="detailHistoryStatus">Loading Yahoo Finance intraday data…</div>
+    <div style="height:260px;position:relative;margin:14px 0"><canvas id="detailChart" aria-label="Historical stock price chart"></canvas></div>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Close</th><th>Volume</th></tr></thead><tbody id="detailHistory"></tbody></table></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>© 2026 StockRiz · College Project</span>
+  <span>Educational market tracker · Not investment advice</span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="main.js"></script>
+<script src="market.js"></script>
+</body>
+</html>

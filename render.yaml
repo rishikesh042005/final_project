@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: stockriz
+    runtime: python
+    plan: free
+    buildCommand: "bash build.sh"
+    startCommand: "python backend/manage.py ensure_db_schema && python backend/manage.py migrate --noinput && (python backend/manage.py shell -c \"from api.models import Stock; from api.stock_universe import refresh_stock_universe; Stock.objects.filter(is_demo=False).exists() or refresh_stock_universe()\" || true) && gunicorn config.wsgi:application --chdir backend --bind 0.0.0.0:$PORT --workers 2 --timeout 120"
+    healthCheckPath: "/api/stocks/universe/status/"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: RENDER
+        value: "1"
+      - key: DB_SCHEMA
+        value: "stockriz"
+      - key: DATABASE_URL
+        sync: false

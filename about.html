@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | StockRiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="about">
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">↗</span><span>Stock<span style="color:var(--green)">Riz</span></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html" data-page="index">Overview</a>
+    <a href="market.html" data-page="market">Markets</a>
+    <a href="prediction.html" data-page="prediction">Prediction</a>
+    <a href="watchlist.html" data-page="watchlist">Watchlist</a>
+    <a href="analysis.html" data-page="analysis">Analysis</a>
+    <a href="about.html" data-page="about">About</a>
+  </nav>
+  <div class="top-actions"><span class="market-pill">● Demo market</span></div>
+</header>
+
+<main>
+  <div class="demo-banner"><span>ⓘ</span><span><strong>COLLEGE PROJECT</strong> — Frontend prototype using illustrative sample data.</span></div>
+
+  <section class="page-heading">
+    <div>
+      <div class="eyebrow">Project notes / 06</div>
+      <h1>About StockRiz</h1>
+      <p class="subheading">A student project demonstrating the front-end experience of a stock market prediction platform.</p>
+    </div>
+  </section>
+
+  <section class="grid two-col">
+    <article class="card">
+      <div class="eyebrow">Overview</div>
+      <h2 style="font-size:24px;letter-spacing:-.03em">Turning market data into a clearer story.</h2>
+      <p class="content-copy">StockRiz is a responsive front-end prototype for exploring market information, maintaining a watchlist, visualizing hypothetical price scenarios, and learning common technical indicators. It can later be connected to a real data source and prediction model.</p>
+    </article>
+
+    <article class="card">
+      <h2 class="card-title">Project details</h2>
+      <div class="list-stack">
+        <div class="list-row"><span class="muted">Student name</span><strong>[Your name]</strong></div>
+        <div class="list-row"><span class="muted">College</span><strong>[Your college]</strong></div>
+        <div class="list-row"><span class="muted">Course / department</span><strong>[Your course]</strong></div>
+        <div class="list-row"><span class="muted">Academic year</span><strong>2026–2027</strong></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="grid three-col" style="margin-top:16px">
+    <article class="card">
+      <div class="feature-icon">◎</div>
+      <h2 class="card-title">Problem statement</h2>
+      <p class="muted">Market information can be fragmented and difficult for beginners to interpret. This prototype presents sample market indicators in one accessible interface.</p>
+    </article>
+
+    <article class="card">
+      <div class="feature-icon">✦</div>
+      <h2 class="card-title">Objectives</h2>
+      <ul class="muted">
+        <li>Build a responsive multi-page dashboard.</li>
+        <li>Visualize prices and changes.</li>
+        <li>Demonstrate a prediction workflow.</li>
+        <li>Store a watchlist locally.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <div class="feature-icon">⌘</div>
+      <h2 class="card-title">Technology stack</h2>
+      <ul class="muted">
+        <li>HTML5 and CSS3</li>
+        <li>Vanilla JavaScript</li>
+        <li>Chart.js for charts</li>
+        <li>Browser localStorage</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2 class="card-title">Future prediction workflow</h2>
+    <div class="content-copy">
+      <ol>
+        <li>Collect historical prices from a reliable market-data provider.</li>
+        <li>Clean the data and create model features.</li>
+        <li>Train and evaluate a forecasting model in Python using time-based train/test splits.</li>
+        <li>Expose predictions through a Flask or FastAPI endpoint.</li>
+        <li>Display predictions, uncertainty, data source, and limitations in this frontend.</li>
+      </ol>
+      <h2>Future scope</h2>
+      <p>Integrate a Python machine-learning model, a secure backend API, genuine historical market data, authentication, persistent cloud watchlists, and automated model evaluation. Keep API keys on the backend rather than exposing them in browser JavaScript.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>© 2026 StockRiz · College Project</span>
+  <span>Demo data only · Not investment advice</span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="main.js"></script>
+</body>
+</html>

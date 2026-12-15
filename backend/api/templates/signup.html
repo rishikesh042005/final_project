@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110f">
+  <title>Create account · StockRiz</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body class="auth-page">
+  <a class="auth-brand" href="/" aria-label="StockRiz home"><span class="brand-mark">↗</span> StockRiz<span class="brand-period">.</span></a>
+  <main class="auth-layout signup-layout">
+    <section class="auth-story">
+      <span class="auth-kicker"><i></i> A SMARTER MARKET EXPERIENCE</span>
+      <h1>Your market<br>workspace starts here.</h1>
+      <p>Create an account to keep your watchlist and prediction scenarios together in one place.</p>
+      <div class="story-points"><div><b>01</b><span><strong>Track what matters</strong><small>Keep your favorite stocks close.</small></span></div><div><b>02</b><span><strong>Save your scenarios</strong><small>Review your prediction history.</small></span></div><div><b>03</b><span><strong>One secure account</strong><small>Your data stays tied to your login.</small></span></div></div>
+    </section>
+    <section class="auth-card" aria-labelledby="form-title">
+      <div class="card-eyebrow">GET STARTED</div>
+      <h2 id="form-title">Create your account</h2>
+      <p class="card-subtitle">A few details, then you’re ready to explore.</p>
+      {% if messages %}<div class="auth-messages" aria-live="polite">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+      <form method="post" action="{% url 'signup' %}" class="auth-form">
+        {% csrf_token %}
+        <label for="display-name">Full name</label>
+        <input id="display-name" name="display_name" type="text" autocomplete="name" maxlength="120" placeholder="Your name" value="{{ form_data.display_name|default:'' }}" required>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" maxlength="150" placeholder="Choose a username" value="{{ form_data.username|default:'' }}" required>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" value="{{ form_data.email|default:'' }}" required>
+        <label for="password">Password</label>
+        <div class="password-wrap"><input id="password" name="password" type="password" autocomplete="new-password" placeholder="Create a strong password" required><button class="password-toggle" type="button" data-toggle-password="password" aria-label="Show password">Show</button></div>
+        <label for="confirm-password">Confirm password</label>
+        <div class="password-wrap"><input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" placeholder="Enter it again" required><button class="password-toggle" type="button" data-toggle-password="confirm-password" aria-label="Show password">Show</button></div>
+        <p class="password-hint">Use at least 8 characters. Avoid common passwords.</p>
+        <button class="auth-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+      <a class="back-link" href="/">← Back to market overview</a>
+    </section>
+  </main>
+  <footer class="auth-footer"><span>StockRiz · Market insights made easier</span><span>Educational tools · Not investment advice</span></footer>
+  <script>document.querySelectorAll('[data-toggle-password]').forEach(button=>button.addEventListener('click',()=>{const input=document.getElementById(button.dataset.togglePassword);const show=input.type==='password';input.type=show?'text':'password';button.textContent=show?'Hide':'Show';button.setAttribute('aria-label',show?'Hide password':'Show password')}));</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stockriz | Predict Today. Invest Smarter.</title>
+  <meta name="description" content="Explore stock market trends, price predictions, watchlists and technical analysis with Stockriz.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="stockriz-home">
+
+<header class="sr-header">
+  <a href="index.html" class="sr-brand">
+    <span class="sr-brand-icon">↗</span>
+    Stockriz<span class="sr-dot">.</span>
+  </a>
+
+  <nav class="sr-nav">
+    <a class="active" href="index.html">Home</a>
+    <a href="market.html">Markets</a>
+    <a href="prediction.html">Prediction</a>
+    <a href="watchlist.html">Watchlist</a>
+    <a href="analysis.html">Analysis</a>
+    <a href="about.html">About</a>
+  </nav>
+
+  <a href="market.html" class="sr-header-btn">Get Started ↗</a>
+</header>
+
+<main>
+  <section class="sr-hero">
+    <div class="sr-hero-copy">
+      <p class="sr-eyebrow">
+        <span class="sr-status-dot"></span>
+        YOUR SMARTER MARKET EXPERIENCE
+      </p>
+
+      <h1>
+        Predict Today.<br>
+        Invest <span>Smarter.</span>
+      </h1>
+
+      <p class="sr-description">
+        Explore market trends, understand price movements, and discover
+        stock prediction insights — all in one powerful platform.
+      </p>
+
+      <div class="sr-actions">
+        <a href="market.html" class="sr-button sr-button-primary">
+          Explore Markets <span>→</span>
+        </a>
+        <a href="prediction.html" class="sr-button sr-button-outline">
+          <span>⌁</span> Try Prediction
+        </a>
+      </div>
+
+      <div class="sr-highlights">
+        <div>
+          <span class="sr-highlight-icon">▥</span>
+          <div>
+            <strong>Market Insights</strong>
+            <small>Understand trends</small>
+          </div>
+        </div>
+        <div>
+          <span class="sr-highlight-icon">⌁</span>
+          <div>
+            <strong>Smart Predictions</strong>
+            <small>Explore forecasts</small>
+          </div>
+        </div>
+        <div>
+          <span class="sr-highlight-icon">☆</span>
+          <div>
+            <strong>Your Watchlist</strong>
+            <small>Track your stocks</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sr-visual">
+      <div class="sr-glow"></div>
+
+      <div class="sr-chart-card">
+        <div class="sr-chart-heading">
+          <div>
+            <span class="sr-muted">MARKET MOMENTUM</span>
+            <h3>Market overview</h3>
+          </div>
+          <span class="sr-live-label" id="homeDataBadge">
+            <span class="sr-status-dot"></span> YAHOO FINANCE
+          </span>
+        </div>
+
+        <div class="sr-chart-stats">
+          <div>
+            <small id="homeIndexLabel">Nifty 50 · latest available quote</small>
+            <h2 id="homeNiftyValue">Loading…</h2>
+          </div>
+          <span class="sr-gain" id="homeNiftyChange">Fetching Yahoo Finance quote</span>
+        </div>
+
+        <div class="sr-chart" style="position:relative">
+          <canvas id="homeIndexChart" aria-label="Nifty 50 intraday Yahoo Finance chart"></canvas>
+        </div>
+
+        <div class="sr-chart-footer">
+          <span id="homeQuoteTimestamp">Latest Yahoo Finance candle</span>
+          <strong id="homeTrendText">Loading intraday trend…</strong>
+        </div>
+        <p class="sr-disclaimer" id="homeDataDisclaimer">
+          Yahoo Finance latest available data · not a guaranteed exchange real-time feed
+        </p>
+      </div>
+
+      <div class="sr-float-card sr-float-top">
+        <span class="sr-float-icon">↗</span>
+        <div>
+          <small>Market signal</small>
+          <strong id="homeMarketSignal">Latest market data</strong>
+        </div>
+      </div>
+
+      <div class="sr-float-card sr-float-bottom">
+        <span class="sr-float-icon sr-purple">✦</span>
+        <div>
+          <small>Analytics tools</small>
+          <strong>One smart workspace</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sr-features">
+    <div class="sr-section-heading">
+      <div>
+        <p class="sr-eyebrow">BUILT FOR BETTER INSIGHTS</p>
+        <h2>Everything you need to explore the market.</h2>
+      </div>
+      <p>One platform. Four powerful ways to understand stocks.</p>
+    </div>
+
+    <div class="sr-feature-grid">
+      <a href="market.html" class="sr-feature-card">
+        <span class="sr-feature-icon">▥</span>
+        <h3>Market Overview</h3>
+        <p>Explore stock prices, market movements, and key trends.</p>
+        <span class="sr-card-link">Explore markets →</span>
+      </a>
+
+      <a href="prediction.html" class="sr-feature-card">
+        <span class="sr-feature-icon">⌁</span>
+        <h3>Stock Prediction</h3>
+        <p>View illustrative forecasts and understand projected trends.</p>
+        <span class="sr-card-link">Try prediction →</span>
+      </a>
+
+      <a href="watchlist.html" class="sr-feature-card">
+        <span class="sr-feature-icon sr-gold">☆</span>
+        <h3>Personal Watchlist</h3>
+        <p>Keep your preferred stocks together in one place.</p>
+        <span class="sr-card-link">View watchlist →</span>
+      </a>
+
+      <a href="analysis.html" class="sr-feature-card">
+        <span class="sr-feature-icon sr-blue">◷</span>
+        <h3>Technical Analysis</h3>
+        <p>Explore charts, indicators, and price movement patterns.</p>
+        <span class="sr-card-link">Explore analysis →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="sr-footer">
+  <a href="index.html" class="sr-brand">Stockriz<span class="sr-dot">.</span></a>
+  <p>Market insights made easier.</p>
+  <small>Educational project. Forecasts are not guaranteed investment results.</small>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="main.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

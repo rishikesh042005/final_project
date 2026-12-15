@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction Lab | StockRiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="prediction">
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">↗</span><span>Stock<span style="color:var(--green)">Riz</span></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html" data-page="index">Overview</a>
+    <a href="market.html" data-page="market">Markets</a>
+    <a href="prediction.html" data-page="prediction">Prediction</a>
+    <a href="watchlist.html" data-page="watchlist">Watchlist</a>
+    <a href="analysis.html" data-page="analysis">Analysis</a>
+    <a href="about.html" data-page="about">About</a>
+  </nav>
+  <div class="top-actions"><span class="market-pill">● Yahoo Finance data</span></div>
+</header>
+
+<main>
+  <div class="demo-banner"><span>ⓘ</span><span><strong>DEMO ENVIRONMENT</strong> — Forecasts are hypothetical examples, not financial advice.</span></div>
+
+  <section class="page-heading">
+    <div>
+      <div class="eyebrow">Forecast studio / 03</div>
+      <h1>Prediction lab</h1>
+      <p class="subheading">Use the latest Yahoo Finance quote and historical prices to create an experimental forecast scenario.</p>
+    </div>
+    <span class="demo-pill">Experimental model · not investment advice</span>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <div class="card-header">
+      <h2 class="card-title">Configure a scenario</h2>
+      <span class="card-note">Illustrative output</span>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label for="predictionStock">Select stock</label>
+        <select id="predictionStock"></select>
+      </div>
+      <div class="field">
+        <label for="predictionHorizon">Forecast horizon</label>
+        <select id="predictionHorizon">
+          <option value="1">1 day</option>
+          <option value="7" selected>7 days</option>
+          <option value="30">30 days</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="runPrediction">Refresh data & generate scenario ↗</button>
+    </div>
+  </section>
+
+  <section class="grid stats-grid" id="predictionMetrics"></section>
+
+  <section class="grid two-col">
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Historical vs scenario</h2>
+          <div class="card-note">Dashed line = hypothetical future values</div>
+        </div>
+        <span class="demo-pill">Sample series</span>
+      </div>
+      <div class="chart-wrap"><canvas id="predictionChart"></canvas></div>
+    </article>
+
+    <article class="card">
+      <div class="card-header"><h2 class="card-title">Scenario interpretation</h2></div>
+      <div id="predictionExplanation" class="content-copy"></div>
+      <div class="demo-banner" style="margin-top:16px">
+        Model scenarios are experimental and are not reliable trading signals.
+      </div>
+    </article>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-header">
+      <h2 class="card-title">Model evaluation</h2>
+      <span class="card-note">Calculated from historical holdout data</span>
+    </div>
+    <div class="metric-grid" id="modelEvaluation">
+      <div class="metric"><span>Mean absolute error (MAE)</span><strong>Loading…</strong></div>
+      <div class="metric"><span>Root mean squared error (RMSE)</span><strong>Loading…</strong></div>
+    </div>
+    <p class="card-note" style="margin-top:12px">Historical holdout errors are not a guarantee of future forecast accuracy.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>© 2026 StockRiz · College Project</span>
+  <span>Yahoo Finance data · Experimental forecasts only</span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="main.js"></script>
+<script src="prediction.js"></script>
+</body>
+</html>

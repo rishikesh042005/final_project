@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110f">
+  <title>Sign in · StockRiz</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body class="auth-page">
+  <a class="auth-brand" href="/" aria-label="StockRiz home"><span class="brand-mark">↗</span> StockRiz<span class="brand-period">.</span></a>
+  <main class="auth-layout">
+    <section class="auth-story">
+      <span class="auth-kicker"><i></i> YOUR MARKET WORKSPACE</span>
+      <h1>Clarity for<br>every market move.</h1>
+      <p>Sign in to return to your watchlist, saved scenarios and personal market dashboard.</p>
+      <div class="story-chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><svg viewBox="0 0 520 150" preserveAspectRatio="none"><path d="M0 125 55 110 93 119 144 75 180 91 229 53 270 67 322 37 359 52 403 22 439 36 478 8 520 14" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+      <div class="story-caption"><span>BUILT FOR BETTER INSIGHTS</span><span class="live-dot">SECURE SESSION</span></div>
+    </section>
+    <section class="auth-card" aria-labelledby="form-title">
+      <div class="card-eyebrow">WELCOME BACK</div>
+      <h2 id="form-title">Sign in to StockRiz</h2>
+      <p class="card-subtitle">Use your account details to continue.</p>
+      {% if messages %}<div class="auth-messages" aria-live="polite">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+      <form method="post" action="{% url 'login' %}" class="auth-form">
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" placeholder="Your username" required autofocus>
+        <div class="label-row"><label for="password">Password</label><span>Keep your account secure</span></div>
+        <div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="password-toggle" type="button" data-toggle-password="password" aria-label="Show password">Show</button></div>
+        <button class="auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="auth-switch">New to StockRiz? <a href="{% url 'signup' %}">Create an account</a></p>
+      <a class="back-link" href="/">← Back to market overview</a>
+    </section>
+  </main>
+  <footer class="auth-footer"><span>StockRiz · Market insights made easier</span><span>Educational tools · Not investment advice</span></footer>
+  <script>document.querySelectorAll('[data-toggle-password]').forEach(button=>button.addEventListener('click',()=>{const input=document.getElementById(button.dataset.togglePassword);const show=input.type==='password';input.type=show?'text':'password';button.textContent=show?'Hide':'Show';button.setAttribute('aria-label',show?'Hide password':'Show password')}));</script>
+</body>
+</html>

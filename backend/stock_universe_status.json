@@ -1,0 +1,25 @@
+{
+  "last_attempt": "2026-12-08T17:23:41.053811+00:00",
+  "last_success": "2026-12-08T17:23:41.053811+00:00",
+  "counts": {
+    "NSE": 3225,
+    "BSE": 0
+  },
+  "message": "Directory refreshed with source limitations.",
+  "nse_source": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+  "nse_count": 2641,
+  "sme_source": "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
+  "sme_count": 584,
+  "total_imported": 3225,
+  "errors": [
+    "BSE: https://www.bseindia.com/downloads1/Equity.csv: 404 Client Error: Not Found for url: https://www.bseindia.com/downloads1/Equity.csv"
+  ],
+  "source_status": {
+    "NSE": "success",
+    "NSE_SME": "success",
+    "BSE": "failed"
+  },
+  "complete": false,
+  "partial_success": true,
+  "last_partial_success": "2026-12-04T16:40:15.009721+00:00"
+}

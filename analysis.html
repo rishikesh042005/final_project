@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Analysis | StockRiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="analysis">
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">↗</span><span>Stock<span style="color:var(--green)">Riz</span></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html" data-page="index">Overview</a>
+    <a href="market.html" data-page="market">Markets</a>
+    <a href="prediction.html" data-page="prediction">Prediction</a>
+    <a href="watchlist.html" data-page="watchlist">Watchlist</a>
+    <a href="analysis.html" data-page="analysis">Analysis</a>
+    <a href="about.html" data-page="about">About</a>
+  </nav>
+  <div class="top-actions"><span class="market-pill">● Yahoo Finance data</span></div>
+</header>
+
+<main>
+  <div class="demo-banner"><span>●</span><span><strong>YAHOO FINANCE DATA</strong> — Intraday charts and daily technical indicators refresh automatically while this page is open.</span></div>
+
+  <section class="page-heading">
+    <div>
+      <div class="eyebrow">Indicators / 05</div>
+      <h1>Technical analysis</h1>
+      <p class="subheading">Explore real Yahoo Finance price candles and calculated technical indicators.</p>
+    </div>
+    <span class="demo-pill">Yahoo historical + intraday data</span>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <div class="form-row">
+      <div class="field">
+        <label for="analysisStock">Stock</label>
+        <select id="analysisStock"></select>
+      </div>
+      <div class="field">
+        <label for="analysisRange">Time window</label>
+        <select id="analysisRange">
+          <option value="1D">1 day</option>
+          <option value="1W" selected>1 week</option>
+          <option value="1M">1 month</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="refreshAnalysis">Update analysis</button>
+    </div>
+  </section>
+
+  <section class="grid stats-grid" id="indicatorCards"></section>
+
+  <section class="grid two-col">
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">Price and moving average</h2>
+        <span class="card-note">Yahoo Finance candles</span>
+      </div>
+      <div class="chart-wrap"><canvas id="analysisChart"></canvas></div>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">Signal summary</h2>
+        <span class="card-note">Not a recommendation</span>
+      </div>
+      <div id="analysisSignals" class="list-stack"></div>
+    </article>
+  </section>
+
+  <section class="grid three-col" style="margin-top:16px">
+    <article class="card">
+      <div class="feature-icon">〽</div>
+      <h2 class="card-title">RSI</h2>
+      <p class="muted">Relative Strength Index measures momentum on a 0–100 scale. Values above 70 are often considered overbought; below 30, oversold.</p>
+    </article>
+    <article class="card">
+      <div class="feature-icon">⌁</div>
+      <h2 class="card-title">MACD</h2>
+      <p class="muted">Moving Average Convergence Divergence compares moving averages to study momentum shifts and potential crossovers.</p>
+    </article>
+    <article class="card">
+      <div class="feature-icon">∿</div>
+      <h2 class="card-title">Moving average</h2>
+      <p class="muted">A moving average smooths price changes over a selected period. It helps describe trends but lags price movements.</p>
+    </article>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>© 2026 StockRiz · College Project</span>
+  <span>Demo data only · Not investment advice</span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="main.js"></script>
+<script src="analysis.js"></script>
+</body>
+</html>
